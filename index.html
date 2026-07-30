@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Metadata Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div>
+        <h1>File Metadata Analyzer</h1>
+        <p>Select a folder and inspect file metadata in a clean, modern dashboard.</p>
+      </div>
+      <div class="badge">Java Project • Web UI</div>
+    </div>
+
+    <div class="controls">
+      <input id="folderInput" type="text" placeholder="Selected folder path" readonly />
+      <button onclick="selectFolder()">Select Folder</button>
+      <button onclick="resetResults()">Reset</button>
+      <button onclick="exportMetadataCSV()">Export Metadata</button>
+      <button onclick="selectFiles()">Analyze Files</button>
+      <button onclick="exportAnalysisCSV()">Export Analysis</button>
+      <button onclick="saveData()">Save Data</button>
+      <button onclick="loadData()">Load Data</button>
+      <input id="fileInput" type="file" multiple hidden />
+    </div>
+
+    <input id="filterInput" type="text" placeholder="Filter by extension (e.g. pdf, txt)" />
+
+    <div id="statusMessage" class="status-message">Choose a folder to begin scanning.</div>
+
+    <div class="summary" id="summary">
+      <div class="summary-card">Files <strong>0</strong></div>
+      <div class="summary-card">Total Size <strong>0 B</strong></div>
+      <div class="summary-card">Extensions <strong>None</strong></div>
+    </div>
+    <table id="fileTable">
+      <thead>
+        <tr>
+          <th>File Name</th>
+          <th>Size</th>
+          <th>Extension</th>
+          <th>Created</th>
+          <th>Modified</th>
+          <th>Path</th>
+        </tr>
+      </thead>
+      <tbody id="fileTableBody">
+        <tr>
+          <td class="empty" colspan="6">No data yet. Choose a folder to begin.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="analysis-panel">
+      <div class="analysis-header">
+        <h2>File Line Analysis</h2>
+        <div id="analysisSummary" class="status-message">No files analyzed yet.</div>
+      </div>
+      <table id="analysisTable">
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Type</th>
+            <th>Line</th>
+            <th>Content</th>
+            <th>Blank?</th>
+            <th>Words</th>
+            <th>Characters</th>
+          </tr>
+        </thead>
+        <tbody id="analysisTableBody">
+          <tr>
+            <td class="empty" colspan="7">Analyze text files to see line content, blank status, word counts, and character counts.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
